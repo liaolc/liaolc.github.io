@@ -10,7 +10,7 @@
   --faint: #999;
   --rule: #000;
   --soft-rule: #ccc;
-  --font: "Times New Roman", Times, "Liberation Serif", serif;
+  --font: "STIX Two Text", "Times New Roman", Times, serif;
   --pad: 10px;
 }
 
@@ -39,7 +39,17 @@ body {
 
 a { color: inherit; text-decoration: none; }
 a:hover { text-decoration: underline; }
-p a, li a.inline { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+/* In running text, links get a faint dotted underline, solid on hover. */
+#about a { border-bottom: 1px dotted var(--faint); }
+#about a:hover { text-decoration: none; border-bottom-style: solid; }
+.label { font-variant: small-caps; letter-spacing: 0.04em;}
+
+/* the internship note, set off by a rule like "under review" */
+.seeking {
+  margin-top: 24px !important;
+  padding-top: 14px;
+  border-top: 1px solid var(--rule);
+}
 
 ::selection { background: var(--fg); color: var(--bg); }
 
@@ -183,11 +193,9 @@ p a, li a.inline { text-decoration: underline; text-decoration-thickness: 1px; t
 }
 .pub:first-child { border-top: 0; padding-top: 2px; }
 .pub .title { display: block; font-size: 17px; margin-bottom: 3px; }
-.pub .authors { display: block; color: var(--fg); }
-.pub .authors b { font-weight: bold; }
-.pub .authors a.person { border-bottom: 1px dotted var(--faint); }
-.pub .authors a.person:hover { text-decoration: none; border-bottom-style: solid; }
-.pub .venue { display: block; font-style: italic; color: var(--muted); margin-bottom: 10px; }
+.pub .authors { display: block; color: var(--muted); }
+.pub .authors b { font-weight: normal; color: var(--fg); }
+.pub .venue { display: block; font-style: italic; margin-bottom: 10px; }
 .pub .summary { display: block; margin-top: 10px; color: var(--muted); font-size: 15px; }
 .pub:target .title { text-decoration: underline; }
 
@@ -244,7 +252,7 @@ p a, li a.inline { text-decoration: underline; text-decoration-thickness: 1px; t
 }
 .foot button:hover { color: var(--fg); text-decoration: underline; }
 .foot .credit { flex-basis: 100%; font-size: 13px; color: var(--faint); }
-.foot .credit a { text-decoration: underline; text-underline-offset: 2px; }
+.foot .credit a { color: var(--fg); }
 .foot .credit a:hover { color: var(--fg); }
 
 /* ---------- the slow fade-in ---------- */
@@ -318,17 +326,20 @@ p a, li a.inline { text-decoration: underline; text-decoration-thickness: 1px; t
 
 /* ---------- stars in the header (stars.js) ---------- */
 
-.stars { opacity: 0; transition: opacity 1.2s ease; }
-.stars.shown { opacity: 1; }
+/* Stars fade in by color, not opacity, so the text renders the same during and
+   after the fade (an opacity fade switches the text to a different rendering
+   while it runs, then it visibly jumps when it ends). Same 0.6s as the
+   sun/moon change, so they arrive with the night. */
 .star {
   position: absolute;
   font-size: 14px;
   line-height: 1;
   white-space: pre;
-  color: var(--muted);
+  color: transparent;
   pointer-events: none;
   user-select: none;
   transition: color 0.6s;
 }
+.stars.shown .star { color: var(--muted); }
 @media print { .stars { display: none; } }
-@media (prefers-reduced-motion: reduce) { .stars { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .star { transition: none; } }

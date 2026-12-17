@@ -15,6 +15,9 @@
       if (s === "off") r.classList.add("dark");
     })();
   </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,700;1,400&display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -32,9 +35,9 @@
     <!-- ============ NEWS (left column; newest first) ============ -->
     <aside class="log fade" aria-label="News">
       <ol>
-        <li><time>Dec 2026</time>SAGE accepted to ICLR 2027.</li>
-        <li><time>Oct 2026</time>SDPose accepted to WACV 2027.</li>
-        <li><time>Sep 2026</time>Started the M.S. in Computer Science at UC San Diego.</li>
+        <li><time>Dec 2026</time>SAGE accepted to ICLR 2027!</li>
+        <li><time>Oct 2026</time>SDPose accepted to WACV 2027!</li>
+        <li><time>Sep 2026</time>Moving to UC San Diego, starting my MS in Computer Science!</li>
         <li><time>2026</time>CRA Outstanding Undergraduate Researcher Award, Honorable Mention.</li>
       </ol>
     </aside>
@@ -58,30 +61,29 @@
       <!-- ============ ABOUT ============ -->
       <section class="panel fade" id="about">
         <h2 class="legend">bio</h2>
-        <p>I'm a first-year M.S. student in Computer Science at UC San Diego.
+        <p>I'm a first-year M.S. student in Computer Science at <a href="https://cse.ucsd.edu/">UC San Diego</a>.
           Previously, I studied computer science and mathematics at <a href="https://www.bc.edu/">Boston College</a>,
           working with <a href="https://yyuanad.github.io/">Professor Yuan Yuan</a> and <a href="https://www.namwkim.org/">Professor Nam Wook Kim</a>,
           and was an NSF REU researcher with <a href="https://www.cearto.com/">Professor Cesar Torres</a>
           at the <a href="https://www.uta.edu/">University of Texas at Arlington</a>.
-          <strong>I'm looking for Summer 2027 internships in ML engineering and research.</strong>
         </p>
 
         <p>I work on representation learning for computer vision. I'm interested in the gap
           between what vision models can do and how much information images and video
-          actually contain, especially compared to language models. My work so far:</p>
+          actually contain, especially compared to language models.</p>
         <ul>
-          <li><strong>Learning structure without labels:</strong> building (sub)representation
+          <li><span class="label">Learning structure with out/less labels:</span> building (sub)representation
             spaces in <a href="#sage">SAGE</a> (ICLR 2027).</li>
-          <li><strong>Generative priors for real-world tasks:</strong> repurposing diffusion priors
+          <li><span class="label">Generative priors for real-world tasks:</span> repurposing diffusion priors
             for pose estimation in <a href="#sdpose">SDPose</a> (WACV 2027,
-            <a href="https://huggingface.co/Comfy-Org/SDPose">🤗 200k+ monthly downloads</a>).</li>
-          <li><strong>Human–AI interaction in data visualization:</strong> how LLMs can support
+            <a href="https://huggingface.co/Comfy-Org/SDPose">200k+ monthly downloads</a>).</li>
+          <li><span class="label">Human–AI interaction in data visualization:</span> how LLMs can support
             design mentorship through in-context learning
-            (<a href="#design-mentors">CHI 2026</a>), and how educators are adapting
-            <a href="#vis-education">visualization teaching</a> now that LLMs can produce
-            common charts.</li>
+            (<a href="#design-mentors">CHI 2026</a>), and how educators are adapting how they teach
+            <a href="#vis-education">data visualization</a> now that LLMs can design and generate many common visualizations.</li>
           </ul>
           <p id="reachme">I'm always happy to chat about my research or any potential collaboration through email.</p>
+          <p class="seeking">I'm looking for Summer 2027 internships in ML engineering and research.</p>
       </section>
 
       <!-- ============ PUBLICATIONS ============ -->
@@ -92,7 +94,7 @@
 
           <li class="pub" id="sage">
             <span class="title">SAGE: Salient Factor Discovery and Generation with Visual Foundation Representations</span>
-            <span class="authors">Shuang Liang*, <b>Lejun Liao</b>*, Shiyuan Zhang*, Max C. Zhang, Xiaolong Luo, Han Wang, Stefano Anzellotti, <a class="person" href="https://yyuanad.github.io/">Yuan Yuan</a></span>
+            <span class="authors">Shuang Liang*, <b>Lejun Liao</b>*, Shiyuan Zhang*, Max C. Zhang, Xiaolong Luo, Han Wang, Stefano Anzellotti, Yuan Yuan</span>
             <span class="venue">ICLR 2027</span>
             <span class="buttons">
               <a class="button small" href="https://arxiv.org/abs/2609.39635">arxiv</a>
@@ -109,7 +111,7 @@
             <span class="title">SDPose: Exploiting Diffusion Priors for Out-of-Domain and Robust Pose Estimation</span>
             <!-- Author order follows the WACV submission. The arXiv version orders them
                  differently; confirm against the camera-ready PDF. -->
-            <span class="authors">Shuang Liang, Jing He, <b>Lejun Liao</b>, Chuanmeizhi Wang, Guo Zhang, Ying-Cong Chen, <a class="person" href="https://yyuanad.github.io/">Yuan Yuan</a></span>
+            <span class="authors">Shuang Liang, Jing He, <b>Lejun Liao</b>, Chuanmeizhi Wang, Guo Zhang, Ying-Cong Chen, Yuan Yuan</span>
             <span class="venue">WACV 2027</span>
             <span class="buttons">
               <a class="button small" href="https://arxiv.org/abs/2509.24980">arxiv</a>
@@ -126,14 +128,14 @@
               <img src="images/sdpose-3.webp" width="240" height="320" alt="SDPose keypoints on an animated character" loading="lazy">
               <img src="images/sdpose-4.webp" width="240" height="320" alt="SDPose keypoints on an animated character" loading="lazy">
             </figure>
-            <span class="summary">Repurposes Stable Diffusion features for human pose estimation that
-              stays robust on stylized art and other out-of-domain images. Also available
+            <span class="summary">Human pose estimation that
+              excells on stylized art and other out-of-domain images by using Stable Diffusion features. Also available
               as a ComfyUI node (200k+ monthly downloads).</span>
           </li>
 
           <li class="pub" id="design-mentors">
             <span class="title">From Answer Givers to Design Mentors: Guiding LLMs with the Cognitive Apprenticeship Model</span>
-            <span class="authors">Yongsu Ahn, <b>Lejun R. Liao</b>, Benjamin Bach, <a class="person" href="https://www.namwkim.org/">Nam Wook Kim</a></span>
+            <span class="authors">Yongsu Ahn, <b>Lejun R. Liao</b>, Benjamin Bach, Nam Wook Kim</span>
             <span class="venue">CHI 2026</span>
             <span class="buttons">
               <a class="button small" href="https://arxiv.org/abs/2601.19053">arxiv</a>
@@ -141,14 +143,14 @@
               <a class="button small" href="https://doi.org/10.1145/3772318.3791899">acm</a>
             </span>
             <figure class="fig"><img src="images/design-mentors.webp" width="1638" height="810" alt="An LLM as answer giver compared with an LLM as design mentor" loading="lazy"></figure>
-            <span class="summary">A structured-prompting LLM mentor that helps data-visualization
-              practitioners reflect on their design decisions, evaluated in a controlled
+            <span class="summary">A Cognitive Apprenticeship Model LLM mentor that helps data-visualization
+              practitioners reflect on their design decisions through structured prompting, evaluated in a controlled
               user study.</span>
           </li>
 
           <li class="pub" id="tacitcaptions">
             <span class="title">TacitCaptions: Externalizing Tacit Skills within Neon Glass Bending Practices through Sensor-Video Synchronized Cues</span>
-            <span class="authors"><b>Lejun Liao</b>, Rohita Konjeti, Hoang Vuong, <a class="person" href="https://www.cearto.com/">Cesar Torres</a>, Justin Ginsberg</span>
+            <span class="authors"><b>Lejun Liao</b>, Rohita Konjeti, Hoang Vuong, Cesar Torres, Justin Ginsberg</span>
             <span class="venue">Glass Art Society Journal 2025</span>
             <span class="buttons">
               <a class="button small" href="files/tacitcaptions-preprint.pdf">preprint pdf</a>
@@ -164,7 +166,7 @@
         <ol class="pubs">
           <li class="pub" id="vis-education">
             <span class="title">Data Visualization Education in the Age of AI: Experiences, Challenges, and Best Practices from Educators' Perspectives</span>
-            <span class="authors">Yongsu Ahn, Benjamin Bach, <b>Lejun R. Liao</b>, Michelle A. Borkin, Cody Dunne, Minsuk Kahng, Dae Hyun Kim, Doris Kosminsky, Dongyu Liu, William C. Ray, Qianwen Wang, Ruijie Wang, Fumeng Yang, <a class="person" href="https://www.namwkim.org/">Nam Wook Kim</a></span>
+            <span class="authors">Yongsu Ahn, Benjamin Bach, <b>Lejun R. Liao</b>, Michelle A. Borkin, Cody Dunne, Minsuk Kahng, Dae Hyun Kim, Doris Kosminsky, Dongyu Liu, William C. Ray, Qianwen Wang, Ruijie Wang, Fumeng Yang, Nam Wook Kim</span>
             <span class="venue">In review at IEEE TVCG</span>
             <figure class="fig"><img src="images/vis-education.png" width="1600" height="540" alt="Study overview: educators' experiences, challenges and practices with AI" loading="lazy"></figure>
             <span class="summary">A survey and focus-group study of how data-visualization educators
