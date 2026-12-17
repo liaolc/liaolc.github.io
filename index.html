@@ -10,8 +10,9 @@
     (function () {
       var r = document.documentElement, s = null;
       r.classList.add("js");
-      try { s = localStorage.getItem("lights"); } catch (e) {}
-      if (s === "off" || (s === null && window.matchMedia("(prefers-color-scheme: dark)").matches)) r.classList.add("dark");
+      // sun on every new visit; moon carries across pages within a visit
+      try { s = sessionStorage.getItem("lights"); } catch (e) {}
+      if (s === "off") r.classList.add("dark");
     })();
   </script>
   <link rel="stylesheet" href="style.css">
@@ -56,20 +57,31 @@
 
       <!-- ============ ABOUT ============ -->
       <section class="panel fade" id="about">
-        <h2 class="legend">about</h2>
+        <h2 class="legend">bio</h2>
         <p>I'm a first-year M.S. student in Computer Science at UC San Diego.
-          Previously, I studied computer science and mathematics at Boston College,
-          where I worked with Prof. Yuan Yuan.</p>
-        <p>I'm interested in making learned visual representations work beyond the
-          data they were trained on: factorizing them to find structure without
-          labels (<a href="#sage">SAGE</a>), repurposing generative priors for
-          perception (<a href="#sdpose">SDPose</a>), and the engineering that makes
-          these models hold up in real tools. I've also worked on human-centered
-          systems, from LLM mentors for design (<a href="#design-mentors">CHI 2026</a>)
-          to sensor-synced video for teaching hands-on skills
-          (<a href="#tacitcaptions">TacitCaptions</a>).</p>
-        <p>I'm looking for Summer 2027 internships in machine learning engineering
-          and research.</p>
+          Previously, I studied computer science and mathematics at <a href="https://www.bc.edu/">Boston College</a>,
+          working with <a href="https://yyuanad.github.io/">Professor Yuan Yuan</a> and <a href="https://www.namwkim.org/">Professor Nam Wook Kim</a>,
+          and was an NSF REU researcher with <a href="https://www.cearto.com/">Professor Cesar Torres</a>
+          at the <a href="https://www.uta.edu/">University of Texas at Arlington</a>.
+          <strong>I'm looking for Summer 2027 internships in ML engineering and research.</strong>
+        </p>
+
+        <p>I work on representation learning for computer vision. I'm interested in the gap
+          between what vision models can do and how much information images and video
+          actually contain, especially compared to language models. My work so far:</p>
+        <ul>
+          <li><strong>Learning structure without labels:</strong> building (sub)representation
+            spaces in <a href="#sage">SAGE</a> (ICLR 2027).</li>
+          <li><strong>Generative priors for real-world tasks:</strong> repurposing diffusion priors
+            for pose estimation in <a href="#sdpose">SDPose</a> (WACV 2027,
+            <a href="https://huggingface.co/Comfy-Org/SDPose">🤗 200k+ monthly downloads</a>).</li>
+          <li><strong>Human–AI interaction in data visualization:</strong> how LLMs can support
+            design mentorship through in-context learning
+            (<a href="#design-mentors">CHI 2026</a>), and how educators are adapting
+            <a href="#vis-education">visualization teaching</a> now that LLMs can produce
+            common charts.</li>
+          </ul>
+          <p id="reachme">I'm always happy to chat about my research or any potential collaboration through email.</p>
       </section>
 
       <!-- ============ PUBLICATIONS ============ -->
@@ -80,7 +92,7 @@
 
           <li class="pub" id="sage">
             <span class="title">SAGE: Salient Factor Discovery and Generation with Visual Foundation Representations</span>
-            <span class="authors">Shuang Liang*, <b>Lejun Liao</b>*, Shiyuan Zhang*, Max C. Zhang, Xiaolong Luo, Han Wang, Stefano Anzellotti, Yuan Yuan</span>
+            <span class="authors">Shuang Liang*, <b>Lejun Liao</b>*, Shiyuan Zhang*, Max C. Zhang, Xiaolong Luo, Han Wang, Stefano Anzellotti, <a class="person" href="https://yyuanad.github.io/">Yuan Yuan</a></span>
             <span class="venue">ICLR 2027</span>
             <span class="buttons">
               <a class="button small" href="https://arxiv.org/abs/2609.39635">arxiv</a>
@@ -97,20 +109,16 @@
             <span class="title">SDPose: Exploiting Diffusion Priors for Out-of-Domain and Robust Pose Estimation</span>
             <!-- Author order follows the WACV submission. The arXiv version orders them
                  differently; confirm against the camera-ready PDF. -->
-            <span class="authors">Shuang Liang, Jing He, <b>Lejun Liao</b>, Chuanmeizhi Wang, Guo Zhang, Ying-Cong Chen, Yuan Yuan</span>
+            <span class="authors">Shuang Liang, Jing He, <b>Lejun Liao</b>, Chuanmeizhi Wang, Guo Zhang, Ying-Cong Chen, <a class="person" href="https://yyuanad.github.io/">Yuan Yuan</a></span>
             <span class="venue">WACV 2027</span>
             <span class="buttons">
               <a class="button small" href="https://arxiv.org/abs/2509.24980">arxiv</a>
               <a class="button small" href="https://arxiv.org/pdf/2509.24980">pdf</a>
               <a class="button small" href="https://t-s-liang.github.io/SDPose">project</a>
               <a class="button small" href="https://huggingface.co/Comfy-Org/SDPose" title="Model weights on Hugging Face, also available as a ComfyUI node">
-                <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.1">
-                  <circle cx="8" cy="7.5" r="5.5"/>
-                  <circle cx="6" cy="6.3" r="0.55" fill="currentColor" stroke="none"/>
-                  <circle cx="10" cy="6.3" r="0.55" fill="currentColor" stroke="none"/>
-                  <path d="M5.6 9 Q8 11.2 10.4 9"/>
-                  <path d="M1.6 11.6 Q2.6 10 4 11.4 M14.4 11.6 Q13.4 10 12 11.4"/>
-                </svg>hugging face / comfyui</a>
+                🤗 hugging face / comfyui</a>
+              <a class="button small" href="https://github.com/T-S-Liang/SDPose-OOD">GitHub</a>
+                
             </span>
             <figure class="fig row">
               <img src="images/sdpose-1.webp" width="240" height="320" alt="SDPose keypoints on an animated character" loading="lazy">
@@ -120,18 +128,17 @@
             </figure>
             <span class="summary">Repurposes Stable Diffusion features for human pose estimation that
               stays robust on stylized art and other out-of-domain images. Also available
-              as a ComfyUI node.</span>
+              as a ComfyUI node (200k+ monthly downloads).</span>
           </li>
 
           <li class="pub" id="design-mentors">
             <span class="title">From Answer Givers to Design Mentors: Guiding LLMs with the Cognitive Apprenticeship Model</span>
-            <span class="authors">Yongsu Ahn, <b>Lejun R. Liao</b>, Benjamin Bach, Nam Wook Kim</span>
+            <span class="authors">Yongsu Ahn, <b>Lejun R. Liao</b>, Benjamin Bach, <a class="person" href="https://www.namwkim.org/">Nam Wook Kim</a></span>
             <span class="venue">CHI 2026</span>
             <span class="buttons">
               <a class="button small" href="https://arxiv.org/abs/2601.19053">arxiv</a>
               <a class="button small" href="https://arxiv.org/pdf/2601.19053">pdf</a>
-              <!-- TODO: add the ACM DOI link once you have it:
-              <a class="button small" href="https://doi.org/10.1145/XXXXXXX">acm</a> -->
+              <a class="button small" href="https://doi.org/10.1145/3772318.3791899">acm</a>
             </span>
             <figure class="fig"><img src="images/design-mentors.webp" width="1638" height="810" alt="An LLM as answer giver compared with an LLM as design mentor" loading="lazy"></figure>
             <span class="summary">A structured-prompting LLM mentor that helps data-visualization
@@ -141,10 +148,10 @@
 
           <li class="pub" id="tacitcaptions">
             <span class="title">TacitCaptions: Externalizing Tacit Skills within Neon Glass Bending Practices through Sensor-Video Synchronized Cues</span>
-            <span class="authors"><b>Lejun Liao</b>, Rohita Konjeti, Hoang Vuong, Cesar Torres, Justin Ginsberg</span>
-            <span class="venue">Glass Art Society Journal 2025 &middot; preprint</span>
+            <span class="authors"><b>Lejun Liao</b>, Rohita Konjeti, Hoang Vuong, <a class="person" href="https://www.cearto.com/">Cesar Torres</a>, Justin Ginsberg</span>
+            <span class="venue">Glass Art Society Journal 2025</span>
             <span class="buttons">
-              <a class="button small" href="files/tacitcaptions-preprint.pdf">pdf</a>
+              <a class="button small" href="files/tacitcaptions-preprint.pdf">preprint pdf</a>
             </span>
             <figure class="fig"><img src="images/tacitcaptions.png" width="1460" height="406" alt="Sensor-annotated skills, synchronized video and sensified captions" loading="lazy"></figure>
             <span class="summary">Sensor hardware synced with tutorial video to convey haptic, audio
@@ -157,7 +164,7 @@
         <ol class="pubs">
           <li class="pub" id="vis-education">
             <span class="title">Data Visualization Education in the Age of AI: Experiences, Challenges, and Best Practices from Educators' Perspectives</span>
-            <span class="authors">Yongsu Ahn, Benjamin Bach, <b>Lejun R. Liao</b>, Michelle A. Borkin, Cody Dunne, Minsuk Kahng, Dae Hyun Kim, Doris Kosminsky, Dongyu Liu, William C. Ray, Qianwen Wang, Ruijie Wang, Fumeng Yang, Nam Wook Kim</span>
+            <span class="authors">Yongsu Ahn, Benjamin Bach, <b>Lejun R. Liao</b>, Michelle A. Borkin, Cody Dunne, Minsuk Kahng, Dae Hyun Kim, Doris Kosminsky, Dongyu Liu, William C. Ray, Qianwen Wang, Ruijie Wang, Fumeng Yang, <a class="person" href="https://www.namwkim.org/">Nam Wook Kim</a></span>
             <span class="venue">In review at IEEE TVCG</span>
             <figure class="fig"><img src="images/vis-education.png" width="1600" height="540" alt="Study overview: educators' experiences, challenges and practices with AI" loading="lazy"></figure>
             <span class="summary">A survey and focus-group study of how data-visualization educators
@@ -176,8 +183,8 @@
           <li><span>Teaching assistant, Machine Learning<span class="note">Boston College</span></span><span class="when">2025</span></li>
           <li><span>Teaching assistant, Deep Learning<span class="note">Boston College</span></span><span class="when">2024</span></li>
           <li><span>Teaching assistant, Robotics<span class="note">Boston College</span></span><span class="when">2024</span></li>
-          <li><span>Lead organizer, Diffusion Model Reading Group<span class="note">Boston College</span></span><span class="when">2025</span></li>
-          <li><span>Outreach officer, Machine Intelligence Group<span class="note">Boston College</span></span><span class="when">2023&ndash;2026</span></li>
+          <!-- <li><span>Lead organizer, Diffusion Model Reading Group<span class="note">Boston College</span></span><span class="when">2025</span></li>
+          <li><span>Outreach officer, Machine Intelligence Group<span class="note">Boston College</span></span><span class="when">2023&ndash;2026</span></li> -->
         </ul>
       </section>
 
@@ -201,5 +208,6 @@
 
 </div>
 <script src="site.js"></script>
+<script src="stars.js"></script>
 </body>
 </html>

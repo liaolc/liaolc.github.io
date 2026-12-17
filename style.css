@@ -80,7 +80,10 @@ p a, li a.inline { text-decoration: underline; text-decoration-thickness: 1px; t
   gap: 48px;
   align-items: start;
 }
-
+#reachme {
+  color: var(--muted); 
+  font-size: 15px;
+}
 /* ---------- left column: the log ---------- */
 
 .log {
@@ -182,6 +185,8 @@ p a, li a.inline { text-decoration: underline; text-decoration-thickness: 1px; t
 .pub .title { display: block; font-size: 17px; margin-bottom: 3px; }
 .pub .authors { display: block; color: var(--fg); }
 .pub .authors b { font-weight: bold; }
+.pub .authors a.person { border-bottom: 1px dotted var(--faint); }
+.pub .authors a.person:hover { text-decoration: none; border-bottom-style: solid; }
 .pub .venue { display: block; font-style: italic; color: var(--muted); margin-bottom: 10px; }
 .pub .summary { display: block; margin-top: 10px; color: var(--muted); font-size: 15px; }
 .pub:target .title { text-decoration: underline; }
@@ -310,3 +315,20 @@ p a, li a.inline { text-decoration: underline; text-decoration-thickness: 1px; t
 @media (max-width: 480px) {
   .fig.row { grid-template-columns: repeat(2, 1fr); }
 }
+
+/* ---------- stars in the header (stars.js) ---------- */
+
+.stars { opacity: 0; transition: opacity 1.2s ease; }
+.stars.shown { opacity: 1; }
+.star {
+  position: absolute;
+  font-size: 14px;
+  line-height: 1;
+  white-space: pre;
+  color: var(--muted);
+  pointer-events: none;
+  user-select: none;
+  transition: color 0.6s;
+}
+@media print { .stars { display: none; } }
+@media (prefers-reduced-motion: reduce) { .stars { transition: none; } }

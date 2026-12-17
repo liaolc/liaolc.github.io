@@ -10,8 +10,9 @@
     (function () {
       var r = document.documentElement, s = null;
       r.classList.add("js");
-      try { s = localStorage.getItem("lights"); } catch (e) {}
-      if (s === "off" || (s === null && window.matchMedia("(prefers-color-scheme: dark)").matches)) r.classList.add("dark");
+      // sun on every new visit; moon carries across pages within a visit
+      try { s = sessionStorage.getItem("lights"); } catch (e) {}
+      if (s === "off") r.classList.add("dark");
     })();
   </script>
   <link rel="stylesheet" href="style.css">
@@ -30,7 +31,7 @@
     <section class="panel fade" id="blog">
       <h2 class="legend">blog</h2>
       <div class="empty">
-        <p>Technical write-ups of projects: what was built, how, and what did and didn't work.</p>
+        <p>More proper write-ups.</p>
         <p>coming soon.</p>
       </div>
     </section>
@@ -44,5 +45,6 @@
 
 </div>
 <script src="site.js"></script>
+<script src="stars.js"></script>
 </body>
 </html>

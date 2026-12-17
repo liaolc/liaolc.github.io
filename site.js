@@ -12,7 +12,7 @@
   btns.forEach(function (b) {
     b.addEventListener("click", function () {
       var dark = root.classList.toggle("dark");
-      try { localStorage.setItem("lights", dark ? "off" : "on"); } catch (e) {}
+      try { sessionStorage.setItem("lights", dark ? "off" : "on"); } catch (e) {}
       label();
     });
   });
