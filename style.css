@@ -1,0 +1,312 @@
+/* ------------------------------------------------------------------
+   Lejun (Roy) Liao — personal site
+   Plain HTML/CSS. A text-first, boxed, serif layout.
+   ------------------------------------------------------------------ */
+
+:root {
+  --bg: #fffdf7;              /* sun: white with a touch of warmth */
+  --fg: #000;
+  --muted: #666;
+  --faint: #999;
+  --rule: #000;
+  --soft-rule: #ccc;
+  --font: "Times New Roman", Times, "Liberation Serif", serif;
+  --pad: 10px;
+}
+
+:root.dark {                  /* moon */
+  --bg: #08121d;
+  --fg: #e0e1dd;
+  --muted: #9aa5b4;
+  --faint: #66768a;
+  --rule: #e0e1dd;
+  --soft-rule: #24364a;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.45;
+  transition: background-color 0.6s, color 0.6s;
+}
+
+a { color: inherit; text-decoration: none; }
+a:hover { text-decoration: underline; }
+p a, li a.inline { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+
+::selection { background: var(--fg); color: var(--bg); }
+
+/* ---------- frame ---------- */
+
+.wrap {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 28px 24px 80px;
+}
+
+/* location tabs, like a header of places */
+.places {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 12px;
+  padding-bottom: 8px;
+  margin-bottom: 40px;
+  border-bottom: 1px solid var(--rule);
+}
+.places a { cursor: pointer; }
+.places .sep { color: var(--faint); user-select: none; }
+.places a[aria-current="page"] { text-decoration: underline; cursor: default; }
+.places .toggle { margin-left: auto; }
+.toggle {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+.toggle:hover { text-decoration: underline; }
+
+.layout {
+  display: grid;
+  grid-template-columns: 190px 1fr;
+  gap: 48px;
+  align-items: start;
+}
+
+/* ---------- left column: the log ---------- */
+
+.log {
+  position: sticky;
+  top: 28px;
+  max-height: 460px;
+  overflow: hidden;
+  font-size: 15px;
+}
+.log::after {               /* the fade toward the bottom */
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 30%;
+  background: linear-gradient(to bottom, transparent, var(--bg));
+  pointer-events: none;
+  transition: background 0.6s;
+}
+.log ol { list-style: none; margin: 0; padding: 0; }
+.log li { margin: 0 0 18px; }
+.log time {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+  letter-spacing: 0.03em;
+}
+
+/* ---------- name block ---------- */
+
+.who h1 {
+  font-size: 30px;
+  font-weight: normal;
+  margin: 0 0 2px;
+  letter-spacing: 0.01em;
+}
+.who .role { margin: 0 0 18px; color: var(--muted); }
+
+/* ---------- buttons ---------- */
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 80px;
+  padding: 4px 10px;
+  border: 1px solid var(--rule);
+  font-size: 15px;
+  line-height: 1.3;
+  text-align: center;
+  cursor: pointer;
+  white-space: nowrap;
+  background: var(--bg);
+  transition: background-color 0.6s, border-color 0.6s;
+}
+.button:hover { text-decoration: underline; }
+.button.small { min-width: 56px; padding: 2px 8px; font-size: 14px; }
+.button.disabled { color: var(--faint); border-color: var(--faint); cursor: default; }
+.button.disabled:hover { text-decoration: none; }
+.button svg { width: 14px; height: 14px; flex: none; }
+
+/* ---------- panels with a legend set into the border ---------- */
+
+.panel {
+  position: relative;
+  border: 1px solid var(--rule);
+  padding: 22px 22px 18px;
+  margin-top: 44px;
+  transition: border-color 0.6s;
+}
+.panel > .legend {
+  position: absolute;
+  top: -0.75em;
+  left: 12px;
+  margin: 0;
+  padding: 0 6px;
+  font-size: 16px;
+  font-weight: normal;
+  background: var(--bg);
+  transition: background-color 0.6s;
+}
+.panel p { margin: 0 0 12px; }
+.panel p:last-child { margin-bottom: 0; }
+
+/* ---------- publications ---------- */
+
+.pubs { list-style: none; margin: 0; padding: 0; }
+.pub {
+  padding: 18px 0;
+  border-top: 1px solid var(--soft-rule);
+  scroll-margin-top: 24px;
+}
+.pub:first-child { border-top: 0; padding-top: 2px; }
+.pub .title { display: block; font-size: 17px; margin-bottom: 3px; }
+.pub .authors { display: block; color: var(--fg); }
+.pub .authors b { font-weight: bold; }
+.pub .venue { display: block; font-style: italic; color: var(--muted); margin-bottom: 10px; }
+.pub .summary { display: block; margin-top: 10px; color: var(--muted); font-size: 15px; }
+.pub:target .title { text-decoration: underline; }
+
+.subhead {
+  margin: 24px 0 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--rule);
+  font-size: 14px;
+  font-weight: normal;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+.footnote { margin-top: 16px !important; font-size: 13px; color: var(--muted); }
+
+/* ---------- simple dated lists ---------- */
+
+.rows { list-style: none; margin: 0; padding: 0; }
+.rows li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 16px;
+  padding: 7px 0;
+  border-top: 1px solid var(--soft-rule);
+}
+.rows li:first-child { border-top: 0; padding-top: 0; }
+.rows .when { color: var(--muted); white-space: nowrap; }
+.rows .note { display: block; color: var(--muted); font-size: 15px; }
+
+/* ---------- coming soon pages ---------- */
+
+.empty { color: var(--muted); }
+.empty p { margin: 0 0 8px; }
+
+/* ---------- footer ---------- */
+
+.foot {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-top: 56px;
+  padding-top: 10px;
+  border-top: 1px solid var(--rule);
+  font-size: 14px;
+  color: var(--muted);
+}
+.foot button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+.foot button:hover { color: var(--fg); text-decoration: underline; }
+.foot .credit { flex-basis: 100%; font-size: 13px; color: var(--faint); }
+.foot .credit a { text-decoration: underline; text-underline-offset: 2px; }
+.foot .credit a:hover { color: var(--fg); }
+
+/* ---------- the slow fade-in ---------- */
+
+.js .fade { opacity: 0; transition: opacity 0.9s ease; }
+.js .fade.shown { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .js .fade { opacity: 1; transition: none; }
+  body, .panel, .button, .panel > .legend, .log::after { transition: none; }
+}
+
+/* ---------- small screens ---------- */
+
+@media (max-width: 760px) {
+  .wrap { padding: 20px 16px 56px; }
+  .places { margin-bottom: 28px; }
+  .layout { grid-template-columns: 1fr; gap: 0; }
+  /* on phones the news sits right after "about" */
+  .main { display: contents; }
+  .main > * { order: 4; }
+  .main > .who { order: 1; }
+  .main > #about { order: 2; }
+  .log {
+    position: relative;
+    top: auto;
+    overflow: visible;
+    order: 3;
+    max-height: none;
+    border: 1px solid var(--rule);
+    padding: 22px 22px 4px;
+    margin-top: 44px;
+  }
+  .log::after { display: none; }
+  .log::before {
+    content: "news";
+    position: absolute;
+    top: -0.75em; left: 12px;
+    padding: 0 6px;
+    background: var(--bg);
+    font-size: 16px;
+  }
+  .panel { padding: 20px 16px 16px; }
+  .rows li { grid-template-columns: 1fr; gap: 0; }
+}
+
+@media print {
+  .places, .foot, .log::after { display: none; }
+  .js .fade { opacity: 1; }
+}
+
+/* ---------- publication figures ---------- */
+
+.fig {
+  margin: 14px 0 0;
+  padding: 10px;
+  border: 1px solid var(--soft-rule);
+  background: #fff;            /* figures have white backgrounds, keep them in dark mode */
+}
+.fig img { display: block; width: 100%; height: auto; }
+.fig.row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  padding: 8px;
+  background: transparent;
+}
+:root.dark .fig:not(.row) { filter: brightness(0.92); }
+@media (max-width: 480px) {
+  .fig.row { grid-template-columns: repeat(2, 1fr); }
+}

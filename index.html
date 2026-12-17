@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lejun (Roy) Liao</title>
+  <meta name="description" content="Lejun (Roy) Liao, M.S. student in Computer Science at UC San Diego.">
+  <script>
+    // set lights before the page paints
+    (function () {
+      var r = document.documentElement, s = null;
+      r.classList.add("js");
+      try { s = localStorage.getItem("lights"); } catch (e) {}
+      if (s === "off" || (s === null && window.matchMedia("(prefers-color-scheme: dark)").matches)) r.classList.add("dark");
+    })();
+  </script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+  <nav class="places" aria-label="Pages">
+    <a href="./" aria-current="page">home</a><span class="sep">|</span>
+    <a href="blog.html">blog</a><span class="sep">|</span>
+    <a href="personal.html">personal</a>
+    <button type="button" class="toggle">moon.</button>
+  </nav>
+
+  <div class="layout">
+
+    <!-- ============ NEWS (left column; newest first) ============ -->
+    <aside class="log fade" aria-label="News">
+      <ol>
+        <li><time>Dec 2026</time>SAGE accepted to ICLR 2027.</li>
+        <li><time>Oct 2026</time>SDPose accepted to WACV 2027.</li>
+        <li><time>Sep 2026</time>Started the M.S. in Computer Science at UC San Diego.</li>
+        <li><time>2026</time>CRA Outstanding Undergraduate Researcher Award, Honorable Mention.</li>
+      </ol>
+    </aside>
+
+    <main class="main">
+
+      <!-- ============ NAME + LINKS ============ -->
+      <header class="who fade">
+        <!-- Optional headshot: <img src="files/headshot.jpg" alt="Lejun Liao" width="120" height="120"> -->
+        <h1>Lejun (Roy) Liao</h1>
+        <p class="role">M.S. student, Computer Science, UC San Diego</p>
+        <div class="buttons">
+          <a class="button" href="mailto:l6liao@ucsd.edu">email</a>
+          <a class="button" href="https://github.com/liaolc">github</a>
+          <a class="button" href="https://www.linkedin.com/in/lejun-liao-044470227">linkedin</a>
+          <a class="button" href="https://scholar.google.com/citations?user=x4f21wkAAAAJ&amp;hl=en">scholar</a>
+          <a class="button" href="files/cv.pdf">cv</a>
+        </div>
+      </header>
+
+      <!-- ============ ABOUT ============ -->
+      <section class="panel fade" id="about">
+        <h2 class="legend">about</h2>
+        <p>I'm a first-year M.S. student in Computer Science at UC San Diego.
+          Previously, I studied computer science and mathematics at Boston College,
+          where I worked with Prof. Yuan Yuan.</p>
+        <p>I'm interested in making learned visual representations work beyond the
+          data they were trained on: factorizing them to find structure without
+          labels (<a href="#sage">SAGE</a>), repurposing generative priors for
+          perception (<a href="#sdpose">SDPose</a>), and the engineering that makes
+          these models hold up in real tools. I've also worked on human-centered
+          systems, from LLM mentors for design (<a href="#design-mentors">CHI 2026</a>)
+          to sensor-synced video for teaching hands-on skills
+          (<a href="#tacitcaptions">TacitCaptions</a>).</p>
+        <p>I'm looking for Summer 2027 internships in machine learning engineering
+          and research.</p>
+      </section>
+
+      <!-- ============ PUBLICATIONS ============ -->
+      <section class="panel fade" id="publications">
+        <h2 class="legend">publications</h2>
+
+        <ol class="pubs">
+
+          <li class="pub" id="sage">
+            <span class="title">SAGE: Salient Factor Discovery and Generation with Visual Foundation Representations</span>
+            <span class="authors">Shuang Liang*, <b>Lejun Liao</b>*, Shiyuan Zhang*, Max C. Zhang, Xiaolong Luo, Han Wang, Stefano Anzellotti, Yuan Yuan</span>
+            <span class="venue">ICLR 2027</span>
+            <span class="buttons">
+              <a class="button small" href="https://arxiv.org/abs/2609.39635">arxiv</a>
+              <a class="button small" href="https://arxiv.org/pdf/2609.39635">pdf</a>
+              <a class="button small" href="https://github.com/T-S-Liang/SAGE">code</a>
+            </span>
+            <figure class="fig"><img src="images/sage.png" width="954" height="215" alt="SAGE overview: common and salient factors, reconstruction, subtype discovery and salient-conditioned generation" loading="lazy"></figure>
+            <span class="summary">Separates image features from a frozen vision foundation model into
+              shared and target-specific factors using only a binary label, enabling
+              subtype discovery and controllable generation.</span>
+          </li>
+
+          <li class="pub" id="sdpose">
+            <span class="title">SDPose: Exploiting Diffusion Priors for Out-of-Domain and Robust Pose Estimation</span>
+            <!-- Author order follows the WACV submission. The arXiv version orders them
+                 differently; confirm against the camera-ready PDF. -->
+            <span class="authors">Shuang Liang, Jing He, <b>Lejun Liao</b>, Chuanmeizhi Wang, Guo Zhang, Ying-Cong Chen, Yuan Yuan</span>
+            <span class="venue">WACV 2027</span>
+            <span class="buttons">
+              <a class="button small" href="https://arxiv.org/abs/2509.24980">arxiv</a>
+              <a class="button small" href="https://arxiv.org/pdf/2509.24980">pdf</a>
+              <a class="button small" href="https://t-s-liang.github.io/SDPose">project</a>
+              <a class="button small" href="https://huggingface.co/Comfy-Org/SDPose" title="Model weights on Hugging Face, also available as a ComfyUI node">
+                <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.1">
+                  <circle cx="8" cy="7.5" r="5.5"/>
+                  <circle cx="6" cy="6.3" r="0.55" fill="currentColor" stroke="none"/>
+                  <circle cx="10" cy="6.3" r="0.55" fill="currentColor" stroke="none"/>
+                  <path d="M5.6 9 Q8 11.2 10.4 9"/>
+                  <path d="M1.6 11.6 Q2.6 10 4 11.4 M14.4 11.6 Q13.4 10 12 11.4"/>
+                </svg>hugging face / comfyui</a>
+            </span>
+            <figure class="fig row">
+              <img src="images/sdpose-1.webp" width="240" height="320" alt="SDPose keypoints on an animated character" loading="lazy">
+              <img src="images/sdpose-2.webp" width="240" height="320" alt="SDPose keypoints on an animated character" loading="lazy">
+              <img src="images/sdpose-3.webp" width="240" height="320" alt="SDPose keypoints on an animated character" loading="lazy">
+              <img src="images/sdpose-4.webp" width="240" height="320" alt="SDPose keypoints on an animated character" loading="lazy">
+            </figure>
+            <span class="summary">Repurposes Stable Diffusion features for human pose estimation that
+              stays robust on stylized art and other out-of-domain images. Also available
+              as a ComfyUI node.</span>
+          </li>
+
+          <li class="pub" id="design-mentors">
+            <span class="title">From Answer Givers to Design Mentors: Guiding LLMs with the Cognitive Apprenticeship Model</span>
+            <span class="authors">Yongsu Ahn, <b>Lejun R. Liao</b>, Benjamin Bach, Nam Wook Kim</span>
+            <span class="venue">CHI 2026</span>
+            <span class="buttons">
+              <a class="button small" href="https://arxiv.org/abs/2601.19053">arxiv</a>
+              <a class="button small" href="https://arxiv.org/pdf/2601.19053">pdf</a>
+              <!-- TODO: add the ACM DOI link once you have it:
+              <a class="button small" href="https://doi.org/10.1145/XXXXXXX">acm</a> -->
+            </span>
+            <figure class="fig"><img src="images/design-mentors.webp" width="1638" height="810" alt="An LLM as answer giver compared with an LLM as design mentor" loading="lazy"></figure>
+            <span class="summary">A structured-prompting LLM mentor that helps data-visualization
+              practitioners reflect on their design decisions, evaluated in a controlled
+              user study.</span>
+          </li>
+
+          <li class="pub" id="tacitcaptions">
+            <span class="title">TacitCaptions: Externalizing Tacit Skills within Neon Glass Bending Practices through Sensor-Video Synchronized Cues</span>
+            <span class="authors"><b>Lejun Liao</b>, Rohita Konjeti, Hoang Vuong, Cesar Torres, Justin Ginsberg</span>
+            <span class="venue">Glass Art Society Journal 2025 &middot; preprint</span>
+            <span class="buttons">
+              <a class="button small" href="files/tacitcaptions-preprint.pdf">pdf</a>
+            </span>
+            <figure class="fig"><img src="images/tacitcaptions.png" width="1460" height="406" alt="Sensor-annotated skills, synchronized video and sensified captions" loading="lazy"></figure>
+            <span class="summary">Sensor hardware synced with tutorial video to convey haptic, audio
+              and visual cues for learning hands-on craft skills.</span>
+          </li>
+
+        </ol>
+
+        <h3 class="subhead">under review</h3>
+        <ol class="pubs">
+          <li class="pub" id="vis-education">
+            <span class="title">Data Visualization Education in the Age of AI: Experiences, Challenges, and Best Practices from Educators' Perspectives</span>
+            <span class="authors">Yongsu Ahn, Benjamin Bach, <b>Lejun R. Liao</b>, Michelle A. Borkin, Cody Dunne, Minsuk Kahng, Dae Hyun Kim, Doris Kosminsky, Dongyu Liu, William C. Ray, Qianwen Wang, Ruijie Wang, Fumeng Yang, Nam Wook Kim</span>
+            <span class="venue">In review at IEEE TVCG</span>
+            <figure class="fig"><img src="images/vis-education.png" width="1600" height="540" alt="Study overview: educators' experiences, challenges and practices with AI" loading="lazy"></figure>
+            <span class="summary">A survey and focus-group study of how data-visualization educators
+              are experiencing generative AI in their teaching, distilled into open
+              challenges and best practices.</span>
+          </li>
+        </ol>
+
+        <p class="footnote">* equal contribution</p>
+      </section>
+
+      <!-- ============ TEACHING & SERVICE ============ -->
+      <section class="panel fade" id="service">
+        <h2 class="legend">teaching &amp; service</h2>
+        <ul class="rows">
+          <li><span>Teaching assistant, Machine Learning<span class="note">Boston College</span></span><span class="when">2025</span></li>
+          <li><span>Teaching assistant, Deep Learning<span class="note">Boston College</span></span><span class="when">2024</span></li>
+          <li><span>Teaching assistant, Robotics<span class="note">Boston College</span></span><span class="when">2024</span></li>
+          <li><span>Lead organizer, Diffusion Model Reading Group<span class="note">Boston College</span></span><span class="when">2025</span></li>
+          <li><span>Outreach officer, Machine Intelligence Group<span class="note">Boston College</span></span><span class="when">2023&ndash;2026</span></li>
+        </ul>
+      </section>
+
+      <!-- ============ AWARDS ============ -->
+      <section class="panel fade" id="awards">
+        <h2 class="legend">awards</h2>
+        <ul class="rows">
+          <li><span>CRA Outstanding Undergraduate Researcher Award, Honorable Mention</span><span class="when">2026</span></li>
+          <li><span>HackTheHeights Grand Prize</span><span class="when">2023</span></li>
+        </ul>
+      </section>
+
+    </main>
+  </div>
+
+  <footer class="foot">
+    <span>&copy; 2026 Lejun Liao</span>
+    <button type="button" class="toggle">moon.</button>
+    <span class="credit">site design inspired by <a href="https://adarkroom.doublespeakgames.com/">A Dark Room</a></span>
+  </footer>
+
+</div>
+<script src="site.js"></script>
+</body>
+</html>

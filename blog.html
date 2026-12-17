@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blog · Lejun (Roy) Liao</title>
+  <meta name="description" content="Lejun (Roy) Liao, M.S. student in Computer Science at UC San Diego.">
+  <script>
+    // set lights before the page paints
+    (function () {
+      var r = document.documentElement, s = null;
+      r.classList.add("js");
+      try { s = localStorage.getItem("lights"); } catch (e) {}
+      if (s === "off" || (s === null && window.matchMedia("(prefers-color-scheme: dark)").matches)) r.classList.add("dark");
+    })();
+  </script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+  <nav class="places" aria-label="Pages">
+    <a href="./">home</a><span class="sep">|</span>
+    <a href="blog.html" aria-current="page">blog</a><span class="sep">|</span>
+    <a href="personal.html">personal</a>
+    <button type="button" class="toggle">moon.</button>
+  </nav>
+
+    <main>
+    <section class="panel fade" id="blog">
+      <h2 class="legend">blog</h2>
+      <div class="empty">
+        <p>Technical write-ups of projects: what was built, how, and what did and didn't work.</p>
+        <p>coming soon.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>&copy; 2026 Lejun Liao</span>
+    <button type="button" class="toggle">moon.</button>
+    <span class="credit">site design inspired by <a href="https://adarkroom.doublespeakgames.com/">A Dark Room</a></span>
+  </footer>
+
+</div>
+<script src="site.js"></script>
+</body>
+</html>
